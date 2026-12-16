@@ -1,2 +1,0 @@
-# Telegrambot
-Manhwa bot
