@@ -1,0 +1,5 @@
+aiogram==3.13.1
+asyncpg==0.29.0
+cryptography==43.0.3
+PyMuPDF==1.24.14
+Pillow==10.4.0
