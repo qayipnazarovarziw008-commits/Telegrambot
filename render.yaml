@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: telegram-bot
+    runtime: python
+    plan: free            # 24/7 uchun "starter" ga o'zgartiring
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: BOT_TOKEN
+        sync: false       # Render'da qo'lda kiritiladi
+      - key: ADMIN_ID
+        sync: false
+      - key: FORUM_CHAT_ID
+        sync: false
+      - key: TORII_TARGET_LANG
+        value: uz
+      - key: DATA_ENCRYPTION_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bot-db
+          property: connectionString
+
+databases:
+  - name: bot-db
+    plan: free
